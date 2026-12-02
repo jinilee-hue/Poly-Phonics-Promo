@@ -282,7 +282,7 @@ p { margin: 0; }
    Overlays are the character's own skin with the eyes painted out + a lash line (tools/eyes_closed.py). */
 .stk-char.char { display: block; }
 .stk-char.char > img { display: block; width: 100%; height: auto; }
-.stk-char.char > img.eyes { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.stk-char.char > img.eyes { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; }   /* height: a failed overlay must not collapse into a thin broken-image bar */
 .eyes-closed { animation: eyesBlink var(--lt, 9s) linear infinite var(--ld, 0s); }
 .eyes-happy { animation: eyesHappy var(--lt, 9s) linear infinite var(--ld, 0s); }
 .sc-bobo { --lt: 9s; --ld: -1s; } .sc-tata { --lt: 10s; --ld: -4.5s; } .sc-nunu { --lt: 11s; --ld: -7.5s; }

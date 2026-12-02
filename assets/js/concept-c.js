@@ -240,3 +240,10 @@
     sheet.querySelectorAll('.sheet-list a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === href));
   });
 })();
+
+/* blink overlays are decoration: if one fails to load (flaky network, a stale cached 404), drop it
+   instead of letting Chrome draw a broken-image box over the hero (user 2026-12-02) */
+document.querySelectorAll('img.eyes').forEach(img => {
+  const drop = () => img.remove();
+  if (img.complete && img.naturalWidth === 0) drop(); else img.addEventListener('error', drop, { once: true });
+});
