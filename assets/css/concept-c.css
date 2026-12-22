@@ -1125,7 +1125,8 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 .qk:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-navy); }
 .qk:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--c-navy); }
 .qk-ic { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.qk-fb { width: 74px; height: 74px; gap: 2px; align-content: center; border-radius: 24px; background: var(--c-yellow); font: inherit; font-size: 13px; font-weight: 900; letter-spacing: -.02em;
+.qk-fb { width: 76px; height: 76px; gap: 1px; align-content: center; border-radius: 50%;   /* round (user 2026-12-22) */
+  background: var(--c-yellow); font: inherit; font-size: 13px; font-weight: 900; letter-spacing: -.02em;
   animation: qkNudge 7s ease-in-out infinite 3s; }
 .qk-fb .qk-ic { width: 28px; height: 28px; }
 @keyframes qkNudge { 0%, 88%, 100% { rotate: 0deg; } 91% { rotate: -9deg; } 94% { rotate: 7deg; } 97% { rotate: -3deg; } }
@@ -1134,7 +1135,7 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 .qk-top .qk-ic { width: 22px; height: 22px; }
 @media (max-width: 600px) {
   .quick { right: 12px; bottom: 16px; gap: 10px; }
-  .qk-fb { width: 60px; height: 60px; border-radius: 20px; font-size: 11.5px; }
+  .qk-fb { width: 62px; height: 62px; font-size: 11.5px; }
   .qk-fb .qk-ic { width: 23px; height: 23px; }
   .qk-top { width: 44px; height: 44px; }
 }
