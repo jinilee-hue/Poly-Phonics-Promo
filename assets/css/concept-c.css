@@ -1117,3 +1117,50 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 @media (max-width: 600px) {
   .sound-chip { width: 27cqw; top: 3%; right: 14%; }   /* clear of the milk bubble */
 }
+
+/* right-side floating quick menu: 피드백 + 맨 위로 (assets/js/feedback.js, user 2026-12-22) */
+.quick { position: fixed; right: 22px; bottom: 26px; z-index: 55; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.qk { display: grid; place-items: center; border: var(--bd); color: var(--c-navy); box-shadow: var(--hard-sm); cursor: pointer;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), opacity .3s var(--ease), translate .4s var(--spring); }
+.qk:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-navy); }
+.qk:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--c-navy); }
+.qk-ic { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.qk-fb { width: 74px; height: 74px; gap: 2px; align-content: center; border-radius: 24px; background: var(--c-yellow); font: inherit; font-size: 13px; font-weight: 900; letter-spacing: -.02em;
+  animation: qkNudge 7s ease-in-out infinite 3s; }
+.qk-fb .qk-ic { width: 28px; height: 28px; }
+@keyframes qkNudge { 0%, 88%, 100% { rotate: 0deg; } 91% { rotate: -9deg; } 94% { rotate: 7deg; } 97% { rotate: -3deg; } }
+.qk-top { width: 52px; height: 52px; border-radius: 50%; background: var(--c-white); opacity: 0; translate: 0 14px; pointer-events: none; }
+.quick.is-past .qk-top { opacity: 1; translate: 0 0; pointer-events: auto; }
+.qk-top .qk-ic { width: 22px; height: 22px; }
+@media (max-width: 600px) {
+  .quick { right: 12px; bottom: 16px; gap: 10px; }
+  .qk-fb { width: 60px; height: 60px; border-radius: 20px; font-size: 11.5px; }
+  .qk-fb .qk-ic { width: 23px; height: 23px; }
+  .qk-top { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .qk-fb { animation: none; } }
+@media print { .quick { display: none !important; } }
+/* feedback popup: a text box + file attachments only (user 2026-12-22), same sticker look as the survey */
+.fb .sv-note textarea { min-height: 140px; }
+.fb-drop { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 72px; padding: 14px 16px; border-radius: 18px;
+  border: 2.5px dashed var(--c-navy-a35); background: var(--c-blue-100); color: var(--c-navy); font-size: 15px; font-weight: 600; text-align: center; cursor: pointer;
+  transition: border-color .25s var(--ease), background-color .25s var(--ease); }
+.fb-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.fb-drop b { font-weight: 900; color: var(--c-blue); text-decoration: underline; text-underline-offset: 3px; }
+.fb-drop-ic { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fb-drop:hover, .fb-drop.is-over { border-color: var(--c-navy); background: var(--c-yellow-100); }
+.fb-drop:has(input:focus-visible) { outline: 3px solid var(--c-blue); outline-offset: 3px; }
+.fb-drop.is-full { opacity: .5; pointer-events: none; }
+.fb-files { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.fb-files:empty { display: none; }
+.fb-files li { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 8px; border-radius: 16px; border: 2px solid var(--c-navy-a25); background: var(--c-white); }
+.fb-thumb { width: 48px; height: 48px; flex: none; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: var(--c-blue-100); }
+.fb-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.fb-file-ic { width: 24px; height: 24px; fill: none; stroke: var(--c-navy); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fb-name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fb-name b { font-size: 14.5px; font-weight: 800; color: var(--c-navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fb-name small { font-size: 12.5px; font-weight: 700; color: var(--c-muted); }
+.fb-rm { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--c-navy-a25); background: var(--c-white); color: var(--c-navy); cursor: pointer; }
+.fb-rm:hover { border-color: var(--c-navy); }
+.fb-rm svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+@media (max-width: 480px) { .fb-drop { font-size: 14px; } }
