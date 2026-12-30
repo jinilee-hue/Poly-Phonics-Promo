@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <link rel="preload" href="assets/fonts/poly-teachers/PolyTeachers-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/concept-c.css?v=57a058d0">
+<link rel="stylesheet" href="assets/css/concept-c.css?v=109ea30e">
 <link rel="stylesheet" href="assets/css/survey.css?v=25e7739e">
 </head>
 <body>
@@ -286,32 +286,31 @@
         <span class="g-label t-orange"><svg class="ic"><use href="#i-music"/></svg>노래 · 챈트</span>
       </div>
       <div class="player reveal">
-        <div class="screen">
-          <video id="video" playsinline preload="none" poster="assets/video/abc-song.jpg">
-            <source src="assets/video/abc-song.mp4" type="video/mp4">
-          </video>
+        <div class="screen is-soon">
+          <video id="video" playsinline preload="none" poster="assets/img/try-w1/space.webp"></video>
           <button class="screen-play" id="screenPlay" type="button" aria-label="재생">
             <span class="screen-play-btn"><svg class="ic fill"><use href="#i-play"/></svg></span>
-            <span class="screen-title" id="screenTitle">ABC Song</span>
+            <span class="screen-soon">영상 준비 중</span>
+            <span class="screen-title" id="screenTitle">Space</span>
           </button>
-          <img class="print-poster" src="assets/video/abc-song.jpg" alt="ABC Song 영상 장면">
+          <img class="print-poster" src="assets/img/try-w1/space.webp" alt="Space 알파벳 송 장면">
         </div>
-        <!-- big screen + a rail below: 노래 | 챈트 1→4 (user 2026-11-25) -->
+        <!-- Phonics Ready week 1 (With-Ready js/data.js weeks[0].plan): Alphabet Song "Space" | Letter Chant Aa→Dd.
+             Slots only (user 2026-12-30): data-src stays empty until the user brings the content links -->
         <div class="pl-rail">
           <div class="pl-group pg-song">
             <p class="pg-head"><svg class="ic"><use href="#i-music"/></svg>노래</p>
             <ol class="playlist">
-            <li><button type="button" class="pl is-on" data-src="abc-song" data-title="ABC Song"><span class="pl-shot"><img src="assets/video/abc-song.jpg" alt="" loading="lazy" decoding="async"><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">ABC Song</b><small>알파벳송 · 0:44</small></span></button></li>
-            <li><button type="button" class="pl" data-src="dance-abc" data-title="Dance with ABC"><span class="pl-shot"><img src="assets/video/dance-abc.jpg?v=20261125b" alt="" loading="lazy" decoding="async"><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">Dance with ABC</b><small>몸으로 글자 · 1:05</small></span></button></li>
+            <li><button type="button" class="pl is-on" data-src="" data-poster="assets/img/try-w1/space.webp" data-title="Space"><span class="pl-shot"><img src="assets/img/try-w1/space.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">Space</b><small>Alphabet Song</small></span></button></li>
             </ol>
           </div>
           <div class="pl-group pg-chant">
-            <p class="pg-head"><svg class="ic"><use href="#i-ear"/></svg>챈트 <small>1 → 4 이어서 불러요</small></p>
+            <p class="pg-head"><svg class="ic"><use href="#i-ear"/></svg>챈트</p>
             <ol class="playlist">
-            <li><button type="button" class="pl" data-src="l1-chant-1" data-title="Sound Chant 1"><span class="pl-shot"><img src="assets/video/l1-chant-1.jpg?v=20261125b" alt="" loading="lazy" decoding="async"><span class="pl-stage">소리</span><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">m m</b><small>Chant 1 · 0:40</small></span></button></li>
-            <li><button type="button" class="pl" data-src="l1-chant-2" data-title="Sound Chant 2"><span class="pl-shot"><img src="assets/video/l1-chant-2.jpg?v=20261125b" alt="" loading="lazy" decoding="async"><span class="pl-stage">단어</span><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">m m milk</b><small>Chant 2 · 0:41</small></span></button></li>
-            <li><button type="button" class="pl" data-src="l1-chant-3" data-title="Sound Chant 3"><span class="pl-shot"><img src="assets/video/l1-chant-3.jpg?v=20261125b" alt="" loading="lazy" decoding="async"><span class="pl-stage">문장</span><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">pour the milk</b><small>Chant 3 · 0:41</small></span></button></li>
-            <li><button type="button" class="pl" data-src="l1-chant-4" data-title="Sound Chant 4"><span class="pl-shot"><img src="assets/video/l1-chant-4.jpg?v=20261125b" alt="" loading="lazy" decoding="async"><span class="pl-stage">문장</span><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">in the mug</b><small>Chant 4 · 0:41</small></span></button></li>
+            <li><button type="button" class="pl" data-src="" data-poster="assets/img/try-w1/aa.webp" data-title="Aa apple"><span class="pl-shot"><img src="assets/img/try-w1/aa.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">Aa apple</b><small>Letter Chant</small></span></button></li>
+            <li><button type="button" class="pl" data-src="" data-poster="assets/img/try-w1/bb.webp" data-title="Bb ball"><span class="pl-shot"><img src="assets/img/try-w1/bb.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">Bb ball</b><small>Letter Chant</small></span></button></li>
+            <li><button type="button" class="pl" data-src="" data-poster="assets/img/try-w1/cc.webp" data-title="Cc cat"><span class="pl-shot"><img src="assets/img/try-w1/cc.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">Cc cat</b><small>Letter Chant</small></span></button></li>
+            <li><button type="button" class="pl" data-src="" data-poster="assets/img/try-w1/dd.webp" data-title="Dd dog"><span class="pl-shot"><img src="assets/img/try-w1/dd.webp" width="480" height="270" alt="" loading="lazy" decoding="async"><span class="pl-now" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="pl-txt"><b lang="en">Dd dog</b><small>Letter Chant</small></span></button></li>
             </ol>
           </div>
         </div>
@@ -328,26 +327,36 @@
         <button type="button" class="filter" data-f="solo"><svg class="ic"><use href="#i-user"/></svg>혼자 해요</button>
         <button type="button" class="filter" data-f="duo"><svg class="ic"><use href="#i-users"/></svg>함께 해요</button>
       </div>
-      <div class="cards cards-3" id="gameCards">
-        <a class="stk card press reveal" data-kind="solo" style="--i:0" href="https://jinilee-hue.github.io/Toy-Catch/" target="_blank" rel="noopener">
-          <span class="shot"><img src="assets/img/shots/toy-catch.webp" width="960" height="540" alt="Toy Catch 타이틀 화면" loading="lazy" decoding="async"><span class="who solo"><svg class="ic"><use href="#i-user"/></svg>혼자 해요</span></span>
+      <!-- Phonics Ready week 1 games in curriculum order; links come from the user (2026-12-30) — is-soon cards have none yet -->
+      <div class="cards cards-4" id="gameCards">
+        <a class="stk card press reveal is-soon" data-kind="solo" style="--i:0" aria-disabled="true">
+          <span class="shot"><img src="assets/img/shots/picture-reveal.webp" width="480" height="360" alt="Picture Reveal 게임 화면" loading="lazy" decoding="async"><span class="who solo"><svg class="ic"><use href="#i-user"/></svg>혼자 해요</span></span>
           <span class="card-body">
-            <h4>Toy Catch <small>토이캐치</small></h4>
-            <span class="card-p">첫소리를 듣고, 그 소리로 시작하는 인형을 집게로 뽑아요.</span>
-            <span class="meta"><span><svg class="ic"><use href="#i-user"/></svg>1인</span><span><svg class="ic"><use href="#i-clock"/></svg>약 2–4분</span><span><svg class="ic"><use href="#i-ear"/></svg>듣기</span></span>
-            <span class="go">게임하기 <span class="ic-dot"><svg class="ic"><use href="#i-ext"/></svg></span></span>
+            <h4>Picture Reveal <small>픽처 리빌</small></h4>
+            <span class="card-p">그림자와 깜짝 상자 속 그림을 보고, 무슨 단어인지 크게 말해요.</span>
+            <span class="meta"><span><svg class="ic"><use href="#i-user"/></svg>1인</span><span><svg class="ic"><use href="#i-mic"/></svg>말하기</span></span>
+            <span class="go">링크 준비 중</span>
           </span>
         </a>
-        <a class="stk card press reveal" data-kind="solo" style="--i:1" href="https://jinilee-hue.github.io/Phonics-Puzzle/" target="_blank" rel="noopener">
+        <a class="stk card press reveal is-soon" data-kind="solo" style="--i:1" aria-disabled="true">
+          <span class="shot"><img src="assets/img/shots/picture-match-w1.webp" width="480" height="360" alt="Picture Match 게임 화면" loading="lazy" decoding="async"><span class="who solo"><svg class="ic"><use href="#i-user"/></svg>혼자 해요</span></span>
+          <span class="card-body">
+            <h4>Picture Match <small>픽처 매치</small></h4>
+            <span class="card-p">소리를 잘 듣고, 맞는 그림을 찾아 눌러요.</span>
+            <span class="meta"><span><svg class="ic"><use href="#i-user"/></svg>1인</span><span><svg class="ic"><use href="#i-ear"/></svg>듣기</span></span>
+            <span class="go">링크 준비 중</span>
+          </span>
+        </a>
+        <a class="stk card press reveal" data-kind="solo" style="--i:2" href="https://jinilee-hue.github.io/Phonics-Puzzle/" target="_blank" rel="noopener">
           <span class="shot"><img src="assets/img/shots/puzzle.webp" width="960" height="540" alt="Phonics Puzzle 타이틀 화면" loading="lazy" decoding="async"><span class="who solo"><svg class="ic"><use href="#i-user"/></svg>혼자 해요</span></span>
           <span class="card-body">
             <h4>Phonics Puzzle <small>파닉스 퍼즐</small></h4>
-            <span class="card-p">m 단어 그림 퍼즐을 맞추고, 완성되면 단어를 듣고 따라 말해요.</span>
+            <span class="card-p">그림 퍼즐을 맞추고, 완성되면 단어를 듣고 따라 말해요.</span>
             <span class="meta"><span><svg class="ic"><use href="#i-user"/></svg>1인</span><span><svg class="ic"><use href="#i-clock"/></svg>그림 1장 1–2분</span><span><svg class="ic"><use href="#i-mic"/></svg>말하기</span></span>
             <span class="go">게임하기 <span class="ic-dot"><svg class="ic"><use href="#i-ext"/></svg></span></span>
           </span>
         </a>
-        <a class="stk card press reveal" data-kind="duo" style="--i:2" href="https://jinilee-hue.github.io/Croco-Phonics/" target="_blank" rel="noopener">
+        <a class="stk card press reveal" data-kind="duo" style="--i:3" href="https://jinilee-hue.github.io/Croco-Phonics/" target="_blank" rel="noopener">
           <span class="shot"><img src="assets/img/shots/croco.webp" width="960" height="540" alt="Croco Phonics 타이틀 화면" loading="lazy" decoding="async"><span class="who duo"><svg class="ic"><use href="#i-users"/></svg>함께 해요</span></span>
           <span class="card-body">
             <h4>Croco Phonics <small>크로코 파닉스</small></h4>
@@ -416,7 +425,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/site.js?v=ee779131" defer></script>
+<script src="assets/js/site.js?v=36e036d3" defer></script>
 <script src="assets/js/concept-c.js?v=e42cb4e1" defer></script>
 <script src="assets/js/survey.js?v=3898a48f" defer></script>
 <script src="assets/js/feedback.js?v=03508386" defer></script>
