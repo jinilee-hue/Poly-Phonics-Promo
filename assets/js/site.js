@@ -65,8 +65,9 @@
   };
   $$('.level').forEach(btn => btn.addEventListener('click', () => {
     $$('.level').forEach(b => { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
-    $('#levelNote').innerHTML = notes[btn.dataset.level];
-    $('.units').classList.toggle('dim', btn.dataset.level !== 'k');
+    const note = $('#levelNote'), units = $('.units');   // concept C has neither (age tabs + cards)
+    if (note) note.innerHTML = notes[btn.dataset.level];
+    if (units) units.classList.toggle('dim', btn.dataset.level !== 'k');
   }));
 
   /* ---------- Lesson 1 sound sort (SB p14 Say It: mop man doll heart moon mitt) ---------- */
@@ -158,7 +159,8 @@
   /* ---------- share ---------- */
   const toast = $('#toast');
   function showToast(t) { toast.textContent = t; toast.classList.add('is-on'); clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove('is-on'), 2200); }
-  $('#shareBtn').addEventListener('click', async () => {
+  const shareBtn = $('#shareBtn');   // concept C has no share button
+  if (shareBtn) shareBtn.addEventListener('click', async () => {
     const data = { title: 'POLY Phonics · 5세 파닉스', text: '노래·정규 수업·G-Learning 게임을 아이와 먼저 체험해 보세요.', url: location.href };
     try {
       if (navigator.share) { await navigator.share(data); return; }

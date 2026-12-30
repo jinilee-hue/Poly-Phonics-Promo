@@ -1,5 +1,9 @@
 /* POLY Phonics — 시안 C "Pop Sticker"
    Bold ad-campaign look: colour-blocked sections, navy outlines, hard offset shadows, die-cut character stickers. */
+/* Poly Teachers: Poly Phonics Font Pack 1.1 — modified Teachers, SIL OFL 1.1 (assets/fonts/poly-teachers/OFL.txt) */
+@font-face { font-family: "Poly Teachers"; src: url("../fonts/poly-teachers/PolyTeachers-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poly Teachers"; src: url("../fonts/poly-teachers/PolyTeachers-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poly Teachers"; src: url("../fonts/poly-teachers/PolyTeachers-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 :root {
   --c-blue: #1B64E8;
   --c-blue-600: #1450C8;
@@ -42,7 +46,7 @@
   --wrap: 1320px;
   --gutter: clamp(16px, 4vw, 40px);
   --f-kr: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --f-en: "Fredoka", "Pretendard Variable", Pretendard, sans-serif;
+  --f-en: "Poly Teachers", "Pretendard Variable", Pretendard, sans-serif;   /* FPR font policy: Poly Teachers (Poly Phonics Font Pack 1.1, OFL) replaces Fredoka, 2026-12-30 */
   --f-disp: "Black Han Sans", "Pretendard Variable", Pretendard, sans-serif;
 }
 
@@ -372,7 +376,8 @@ p { margin: 0; }
 .curriculum { background: var(--c-yellow); border-top: var(--bd); }
 .curriculum .wrap { position: relative; }
 .cur-ch { position: absolute; z-index: 2; width: auto; pointer-events: none; filter: drop-shadow(0 14px 16px rgba(17, 29, 56, .22)); }
-.cur-tata { left: calc(50% + 296px); top: -10px; height: clamp(270px, 22vw, 316px); rotate: 2deg; }   /* bigger, and anchored to the centred title so it stays beside it on wide screens (user 2026-11-25) */
+.cur-cast { position: relative; height: 0; }   /* sits right above the age tabs */
+.cur-tata { left: calc(50% + 414px); top: -156px; height: 236px; rotate: 2deg; }   /* moved off the title (one-line heading, user 2026-12-30): right of the tabs, standing on the card row */   /* bigger, and anchored to the centred title so it stays beside it on wide screens (user 2026-11-25) */
 /* one friend per section: Tata (M book) in the curriculum, Bobo points at the lesson flow, Nunu reads on the 1분 맛보기 tablet */
 .flow-lead { position: relative; }
 .flow-bobo { right: calc(100% + 18px); bottom: -14px; height: 210px; rotate: -5deg; }
@@ -1126,9 +1131,17 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 #why-title { font-size: min(11.8cqw, 64px); }   /* "영어를 만나는 즐거움," ≈ 8.3em stays one line in the column */
 .try .sec-head { max-width: 940px; }
 .try .sec-head .h2 { text-wrap: balance; }
-/* closing line = two halves of one sentence, one line each: sized to the copy column (widest half ≈ 12.4em) */
+/* closing line = two halves of one sentence, one line each (widest half ≈ 12.3em).
+   Same size as the other section titles; shrinks only when the copy column is too narrow (user 2026-12-30). */
 .cta-copy { container-type: inline-size; }
-#cta-title { font-size: min(7.8cqw, 54px); }
+#cta-title { font-size: min(8.1cqw, clamp(36px, 5.2vw, 64px)); }
+@media (min-width: 901px) {
+  .cta-in { grid-template-columns: 1.8fr 1fr; gap: 12px; }   /* copy column wide enough for 64px on desktop */
+  .cta-art { height: auto; aspect-ratio: 1.16; margin-right: -24px; }   /* art bleeds into the page margin, keeps its proportions */
+  .cc-tata { bottom: calc(-2% + 7.9cqw); }   /* 46px at the old 579px art, scaled so the tuft only grazes "play!" */
+}
+@media (min-width: 1340px) { .cta-art { margin-right: -48px; } }
+@media (max-width: 767px) { #cta-title { font-size: clamp(36px, 5.2vw, 64px); } }   /* phones: same size as the other titles, 4 lines via .br-m */
 /* phones: the /m/ sticker a bit bigger so its labels stay inside the star */
 @media (max-width: 600px) {
   .sound-chip { width: 27cqw; top: 3%; right: 14%; }   /* clear of the milk bubble */
@@ -1198,3 +1211,30 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 @container (width < 190px) { .why-card.c-orange p br { display: none; } }
 @container (width < 272px) { .why-card.c-blue p br { display: none; } }
 @container (width < 335px) { .why-card.c-yellow p br { display: none; } }
+/* Curriculum (sheet 2026-12-30): age tabs → goal line + 4 cards (배우는 것 1–3, 배운 소리로 읽어요) */
+.cur-panel[hidden] { display: none !important; }
+.curriculum .lead { text-wrap: balance; }
+.curriculum .sec-head { max-width: 960px; }
+@media (min-width: 1300px) { .cur-tata { left: calc(50% + 440px); } }   /* keep Tata's hair clear of "탄탄하게" where the title is full size */   /* "소리에서 글 읽기까지 기초를 탄탄하게" on one line (916px at 64px) */
+.cur-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin-top: clamp(28px, 3.6vw, 44px); }
+.cur-card { overflow: hidden; display: flex; flex-direction: column; }
+.cur-card:nth-child(1) { rotate: -1deg; }
+.cur-card:nth-child(2) { rotate: .8deg; }
+.cur-card:nth-child(3) { rotate: -.5deg; }
+.cur-card:nth-child(4) { rotate: .6deg; }
+.cur-card:nth-child(5) { rotate: -.7deg; }
+.cur-band { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: var(--bd); background: var(--band, var(--c-blue)); color: var(--band-ink, var(--c-white)); font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+.cur-no { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--c-white); color: var(--c-navy); border: 2px solid var(--c-navy); font-family: var(--f-en); font-weight: 700; font-size: 21px; line-height: 1; }
+.cur-ic { width: 50px; height: 50px; flex: none; margin: -6px -4px -6px -8px; rotate: -8deg; filter: drop-shadow(2px 2px 0 var(--c-navy)); }   /* die-cut sticker icon, pokes out of the band */
+.cur-body { padding: 20px 22px 24px; }
+.cur-body h3 { font-family: var(--f-disp); font-weight: 400; font-size: 23px; line-height: 1.25; color: var(--c-navy); margin-bottom: 8px; text-wrap: balance; }
+.cur-body p { font-size: 15.5px; line-height: 1.6; color: var(--c-ink-2); font-weight: 500; text-wrap: pretty; }
+.cur-panel.pop .cur-card { animation: unitPop .5s var(--spring) both; animation-delay: calc(var(--i, 0) * 50ms); }
+@media (max-width: 1080px) { .cur-cards { grid-template-columns: repeat(2, 1fr); } .cur-card:first-child { grid-column: 1 / -1; } }   /* goal card on its own row, then 2×2 */
+@media (max-width: 767px) {
+  .cur-cards { grid-template-columns: 1fr; gap: 18px; }
+  .cur-card:nth-child(n) { rotate: 0deg; }
+  .cur-band { padding: 12px 18px; }
+  .cur-body { padding: 16px 18px 20px; }
+  .cur-body h3 { font-size: 21px; }
+}
