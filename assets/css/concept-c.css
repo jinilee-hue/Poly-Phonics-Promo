@@ -7,6 +7,7 @@
   --c-blue-300: #8EB5FF;
   --c-blue-100: #E2ECFF;
   --c-navy: #1C315A;
+  --c-poly-ci: #004EA2;   /* POLY CI blue, from the official wordmark file — the header logo only */
   --c-navy-900: #111D38;
   --c-orange: #FF8A1F;
   --c-orange-600: #E9700A;
@@ -198,9 +199,15 @@ p { margin: 0; }
 }
 .hero-in { position: relative; width: min(1320px, 100%); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
 .hero-title { font-family: var(--f-disp); font-weight: 400; font-size: clamp(62px, 8.8vw, 128px); line-height: .96; letter-spacing: -0.01em; color: var(--c-white); text-shadow: 5px 5px 0 var(--c-navy); }
-.hero-title .ht-lead { display: block; font-size: .56em; line-height: 1.15; margin-bottom: .04em; text-shadow: 4px 4px 0 var(--c-navy); }   /* 소리부터 신나게! leads (user 2026-11-25) */
+/* copy deck 2026-12-30 (Poly Phonics02.pptx): a small lead line, the main line, then the brand — the deck sizes them 20 · 32 · 36pt */
+.hero-title .ht-pre { display: block; font-family: var(--f-kr); font-weight: 800; font-size: max(15px, .32em); line-height: 1.45; letter-spacing: -0.02em; text-shadow: none; margin-bottom: .75em; white-space: nowrap; }   /* one line (user 2026-12-30) */
+.hero-title .ht-main { display: block; font-size: min(13.3cqw, 98px); }   /* one line, bigger (user 2026-12-30), then 2px smaller: "영어의 첫 시작부터" measures 7.12em */
+.hero-title .ht-main mark { display: inline-block; font-size: 1.33em; margin-top: .14em; }   /* 다르게! keeps its size when the line above shrinks */
+/* "다르게!" centred in its box (user 2026-12-30): the ink spans 0–.77em of the .96em line box, so the box takes .1em above and below it */
+.hero-title .ht-main mark::before { inset: -.1em -.04em .094em; }
+.hero-title .ht-brand { display: block; margin-top: .14em; font-family: var(--f-en); font-weight: 700; font-size: min(13.3cqw, 98px); line-height: 1; letter-spacing: -0.01em; }   /* bigger, then "너무 키웠다" (user 2026-12-30): same size as "영어의 첫 시작부터" */
 .hero-title mark { position: relative; background: none; color: var(--c-navy); text-shadow: none; padding: 0 .08em; z-index: 0; white-space: nowrap; }
-.hero-title mark::before { content: ""; position: absolute; inset: .02em -.04em .08em; z-index: -1; background: var(--c-yellow); border: var(--bd); border-radius: .16em; box-shadow: 5px 5px 0 var(--c-navy); rotate: -5deg; }
+.hero-title mark::before { content: ""; position: absolute; inset: .02em -.04em .08em; z-index: -1; background: var(--c-yellow); border: var(--bd); border-radius: .16em; box-shadow: 5px 5px 0 var(--c-navy); }   /* straight, no tilt (user 2026-12-30) */
 .hero-lead { margin-top: 26px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.75; color: var(--c-white); opacity: .92; max-width: 520px; font-weight: 500; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 /* hero CTAs bigger now that the fact chips are gone; the closing CTA matches them (user 2026-11-25) */
@@ -821,7 +828,6 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
   .nav-cta { display: none; }   /* mobile: the hero CTA sits right below (user 2026-11-25) */
   .nav-menu { margin-left: auto; }
   .hero-title { font-size: clamp(54px, 18vw, 80px); text-shadow: 4px 4px 0 var(--c-navy); }
-  .hero-title .ht-lead { font-size: .58em; text-shadow: 3px 3px 0 var(--c-navy); }
   .cta-row .btn { flex: 1 1 auto; justify-content: space-between; }
   .cta-row .btn-ghost { justify-content: center; }
   .hero-facts li { flex: 1 1 28%; padding: 8px 10px; font-size: 12px; }
@@ -1108,11 +1114,21 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 }
 /* the spinning rays reach 18% past the art box: keep the copy (title, buttons) above them (user 2026-11-25) */
 .hero-copy { position: relative; z-index: 2; }
-/* phones: the hero title fills the column at any width (user 2026-11-25 "해상도에 따라 맞게"): widest line ≈ 3.6em */
-@media (max-width: 900px) {
-  .hero-copy { container-type: inline-size; }
-  .hero-title { font-size: min(26cqw, 128px); }
-}
+/* the hero title scales with its column (user 2026-11-25 "해상도에 따라 맞게"): this base size sets the lead line and the brand;
+   the three main lines are sized on their own (.ht-main) */
+.hero-copy { container-type: inline-size; }
+.hero-title { font-size: min(11.6cqw, 88px); }
+/* the 2026-12-30 copy is longer: keep each sentence on whole lines (no one-word last line) */
+.hero-lead { max-width: 580px; text-wrap: pretty; }
+.why .lead, .why-card p, .try .sec-head .lead { text-wrap: pretty; }
+.why-card h3 { text-wrap: balance; }
+.why-head { container-type: inline-size; }
+#why-title { font-size: min(11.8cqw, 64px); }   /* "영어를 만나는 즐거움," ≈ 8.3em stays one line in the column */
+.try .sec-head { max-width: 940px; }
+.try .sec-head .h2 { text-wrap: balance; }
+/* closing line = two halves of one sentence, one line each: sized to the copy column (widest half ≈ 12.4em) */
+.cta-copy { container-type: inline-size; }
+#cta-title { font-size: min(7.8cqw, 54px); }
 /* phones: the /m/ sticker a bit bigger so its labels stay inside the star */
 @media (max-width: 600px) {
   .sound-chip { width: 27cqw; top: 3%; right: 14%; }   /* clear of the milk bubble */
@@ -1165,3 +1181,20 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 .fb-rm:hover { border-color: var(--c-navy); }
 .fb-rm svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 @media (max-width: 480px) { .fb-drop { font-size: 14px; } }
+
+/* BI = the POLY wordmark alone: no die symbol, no "Phonics" (user 2026-12-30). Sized from the brand's font size per breakpoint. */
+.brand-logo { display: block; height: 1.3em; width: auto; aspect-ratio: 60 / 25.26; fill: currentColor; color: var(--c-poly-ci); }
+.sheet-brand .brand-logo, .foot .brand-logo { color: var(--c-white); }
+.nav .brand { margin-left: 16px; }   /* room before the logo inside the pill (user 2026-12-30) */
+@media (max-width: 767px) { .nav .brand { margin-left: 10px; } }
+/* hero (user 2026-12-30): "영어의 첫 시작부터" on one line and bigger → a wider copy column; the lead line and the brand keep their size */
+@media (min-width: 901px) {
+  .hero-in { grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 2.4vw, 40px); }
+  .hero-title { font-size: min(10cqw, 76px); }
+}
+
+/* Why cards: keep the manual line break only where each half fits on one line */
+.why-card { container-type: inline-size; }
+@container (width < 190px) { .why-card.c-orange p br { display: none; } }
+@container (width < 272px) { .why-card.c-blue p br { display: none; } }
+@container (width < 335px) { .why-card.c-yellow p br { display: none; } }
