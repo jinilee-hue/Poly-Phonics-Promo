@@ -231,3 +231,31 @@ document.querySelectorAll('img.eyes').forEach(img => {
   const drop = () => img.remove();
   if (img.complete && img.naturalWidth === 0) drop(); else img.addEventListener('error', drop, { once: true });
 });
+
+/* survey + feedback popups: the native scrollbar is hidden (concept-c.css), so draw a thin thumb on the card's right edge,
+   only beside the white content under the blue header (user 2026-12-30). Runs after survey.js / feedback.js have added their
+   dialogs (DOMContentLoaded comes after every deferred script). Class .sv-sbar — survey.js already uses .sv-thumb. */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('dialog.sv').forEach(dlg => {
+    const bar = document.createElement('span');
+    bar.className = 'sv-sbar'; bar.setAttribute('aria-hidden', 'true');
+    dlg.appendChild(bar);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const c = dlg.querySelector('.sv-card:not([hidden])');
+      if (!dlg.open || !c || c.scrollHeight <= c.clientHeight + 1) { bar.style.opacity = '0'; return; }
+      const head = c.querySelector('.sv-head');
+      const top = (head ? head.offsetTop + head.offsetHeight : 0) + 12;   // track starts under the blue header (its place at scrollTop 0)
+      const bottom = c.clientHeight - 18;
+      const track = Math.max(40, bottom - top);
+      const h = Math.max(32, track * c.clientHeight / c.scrollHeight);
+      const y = c.offsetTop + top + (track - h) * c.scrollTop / (c.scrollHeight - c.clientHeight);
+      bar.style.height = h + 'px'; bar.style.transform = `translateY(${y}px)`; bar.style.opacity = '1';
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+    dlg.addEventListener('scroll', req, true);          // the card scrolls, not the dialog: listen in capture
+    window.addEventListener('resize', req);
+    new MutationObserver(req).observe(dlg, { attributes: true, subtree: true, attributeFilter: ['open', 'hidden'] });
+  });
+});

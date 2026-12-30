@@ -623,7 +623,9 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 .screen.is-soon .screen-soon { display: inline-block; }
 /* player: big screen on top, a rail of thumbnails below in two groups — 노래 | 챈트 1→4 (user 2026-11-25) */
 .player { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
-.pl-rail { display: grid; grid-template-columns: 1fr 4fr; gap: 0; }   /* week 1: one song | four letter chants */
+/* week 1: one song | four letter chants — the song column is sized so its card is exactly one chant card wide (user 2026-12-30):
+   song card = S − 8 (group padding), chant card = (W − S − 18 margin − 22 + 4 padding − 3×16 gaps) / 4  →  S = 20% − 12px */
+.pl-rail { display: grid; grid-template-columns: calc(20% - 12px) 1fr; gap: 0; }
 .pl-group { min-width: 0; padding: 4px 4px 2px; }
 .pg-chant { padding-left: 22px; margin-left: 18px; border-left: 2px dashed var(--c-white-a20); }
 .pg-head { display: flex; align-items: center; gap: 7px; margin: 0 0 10px; font-weight: 800; font-size: 15px; color: var(--c-white); }
@@ -654,6 +656,7 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 .pl.is-on small { color: var(--c-navy); }
 @media (max-width: 1080px) {
   .playlist { gap: 12px; }
+  .pl-rail { grid-template-columns: calc(20% - 7.6px) 1fr; }   /* same equal-card sum with 12px gaps, 14 + 16px divider */
   .pg-chant { padding-left: 16px; margin-left: 14px; }
   .pg-chant .playlist li:not(:last-child)::after { right: -10px; }
   .pl b { font-size: 14px; }
@@ -1150,6 +1153,9 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
   .cta-in { grid-template-columns: 1.8fr 1fr; gap: 12px; }   /* copy column wide enough for 64px on desktop */
   .cta-art { height: auto; aspect-ratio: 1.16; margin-right: -24px; }   /* art bleeds into the page margin, keeps its proportions */
   .cc-tata { bottom: calc(-2% + 7.9cqw); }   /* 46px at the old 579px art, scaled so the tuft only grazes "play!" */
+  /* title→button in the middle of the yellow band, with air above and below (user 2026-12-30):
+     equal extra padding top and bottom, plus the section's own top padding added at the bottom to balance it */
+  .cta-copy { padding-top: clamp(24px, 4vw, 40px); padding-bottom: calc(clamp(30px, 3.5vw, 52px) + clamp(24px, 4vw, 40px)); }
 }
 @media (min-width: 1340px) { .cta-art { margin-right: -48px; } }
 @media (max-width: 767px) { #cta-title { font-size: clamp(36px, 5.2vw, 64px); } }   /* phones: same size as the other titles, 4 lines via .br-m */
@@ -1249,3 +1255,9 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
   .cur-body { padding: 16px 18px 20px; }
   .cur-body h3 { font-size: 21px; }
 }
+
+/* survey + feedback popups: no native scrollbar (its gutter showed as a white frame beside the blue header) — a thin thumb
+   drawn over the card instead, positioned by concept-c.js (user 2026-12-30: "스크롤바만 넣어줘 틀빼고") */
+.sv-card { scrollbar-width: none; }
+.sv-card::-webkit-scrollbar { display: none; }
+.sv-sbar { position: absolute; right: 8px; top: 0; width: 6px; border-radius: 999px; background: var(--c-navy-a35); opacity: 0; pointer-events: none; z-index: 5; transition: opacity .25s var(--ease); }

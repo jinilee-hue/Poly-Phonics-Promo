@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <link rel="preload" href="assets/fonts/poly-teachers/PolyTeachers-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/concept-c.css?v=109ea30e">
+<link rel="stylesheet" href="assets/css/concept-c.css?v=0a1e0824">
 <link rel="stylesheet" href="assets/css/survey.css?v=25e7739e">
 </head>
 <body>
@@ -71,7 +71,6 @@
   <nav class="sheet-list" aria-label="메뉴">
     <a href="#why" style="--i:0"><span class="sl-ic"><svg class="ic"><use href="#i-star"/></svg></span><span class="sl-t">소개</span><svg class="ic sl-go"><use href="#i-arrow"/></svg></a>
     <a href="#curriculum" style="--i:1"><span class="sl-ic"><svg class="ic"><use href="#i-book"/></svg></span><span class="sl-t">커리큘럼</span><svg class="ic sl-go"><use href="#i-arrow"/></svg></a>
-    <a href="#taste" style="--i:2"><span class="sl-ic"><svg class="ic"><use href="#i-ear"/></svg></span><span class="sl-t">Lesson 1 맛보기</span><svg class="ic sl-go"><use href="#i-arrow"/></svg></a>
     <a href="#try" style="--i:3"><span class="sl-ic"><svg class="ic"><use href="#i-game"/></svg></span><span class="sl-t">체험존</span><svg class="ic sl-go"><use href="#i-arrow"/></svg></a>
   </nav>
   <a class="btn btn-yellow sheet-cta" href="https://jinilee-hue.github.io/With-Ready/" target="_blank" rel="noopener" style="--i:4">Poly Phonics <span class="ic-dot"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
@@ -211,67 +210,6 @@
   </div>
 </section>
 
-<!-- ============ TASTE ============ -->
-<section class="sec taste" id="taste" aria-labelledby="taste-title">
-  <div class="wrap">
-    <div class="sec-head center">
-      <p class="reveal"><span class="tag t-yellow">Try Lesson 1</span></p>
-      <h2 id="taste-title" class="h2 h2-pop reveal" style="--i:1">1분 맛보기 · <span class="nowrap">Lesson 1 Mm</span></h2>
-      <p class="lead reveal" style="--i:2">첫 레슨 Mm의 챈트를 수업 화면 그대로 담았어요.<br>소리 → 단어 → 문장 순서로 아이와 함께 따라 불러 보세요.</p>
-    </div>
-
-    <ol class="grow reveal" style="--i:3" aria-label="소리가 읽기로 자라는 길">
-      <li><button class="g" type="button" data-go="0" aria-current="step"><b>1</b>소리</button></li>
-      <li><button class="g" type="button" data-go="1"><b>2</b>단어</button></li>
-      <li><button class="g" type="button" data-go="2"><b>3</b>문장</button></li>
-      <li><span class="g g-next"><b>4</b>이야기<small>6세부터</small></span></li>
-    </ol>
-
-    <!-- one lesson, screen by screen, on a tablet (user 2026-11-25) -->
-    <div class="tablet reveal" style="--i:4">
-      <img class="cur-ch taste-nunu" src="assets/img/concept-c/nunu-book.webp" width="800" height="1117" alt="" aria-hidden="true">
-      <div class="tablet-screen" id="tabScreen">
-        <!-- styled like a real class screen (Constella-style scene, activity pill, guide + speech bubble) — user 2026-11-25 -->
-        <header class="ts-bar">
-          <span class="ts-act" id="tsTitle" aria-live="polite"><b lang="en">Chant 1</b><span>소리</span></span>
-          <span class="ts-right">
-            <span class="ts-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
-            <span class="ts-lesson" lang="en">Lesson 1 · <b>Mm</b></span>
-            <span class="ts-count sr-only"><b id="tsNow">1</b> / 3</span>
-          </span>
-        </header>
-
-        <!-- the Lesson 1 chants from Phonics POND (the earlier set; the playlist below has the new Star Jelly ones — user 2026-11-25), one stage per screen; tap to play inside the tablet (user 2026-11-25) -->
-        <div class="ts-pages">
-          <section class="ts-page ts-chant is-on" aria-label="1 소리 · Chant 1 · m m m" data-en="Chant 1" data-ko="소리">
-            <span class="ts-blur" aria-hidden="true" style="background-image: url('assets/video/pond-chant-1.jpg?v=pond1')"></span>
-            <video class="ts-vid" preload="none" playsinline poster="assets/video/pond-chant-1.jpg?v=pond1" data-src="assets/video/pond-chant-1.mp4?v=pond1" data-id="tablet-pond-chant-1" data-title="Chant 1 · m m m"></video>
-            <button class="ts-play" type="button" aria-label="Chant 1 · m m m 재생"><svg class="ic fill"><use href="#i-play"/></svg></button>
-            <p class="ts-cap"><b lang="en">m m m</b>소리를 따라 불러요</p>
-          </section>
-          <section class="ts-page ts-chant" aria-label="2 단어 · Chant 2 · m m milk" data-en="Chant 2" data-ko="단어" inert>
-            <span class="ts-blur" aria-hidden="true" style="background-image: url('assets/video/pond-chant-2.jpg?v=pond1')"></span>
-            <video class="ts-vid" preload="none" playsinline poster="assets/video/pond-chant-2.jpg?v=pond1" data-src="assets/video/pond-chant-2.mp4?v=pond1" data-id="tablet-pond-chant-2" data-title="Chant 2 · m m milk"></video>
-            <button class="ts-play" type="button" aria-label="Chant 2 · m m milk 재생"><svg class="ic fill"><use href="#i-play"/></svg></button>
-            <p class="ts-cap"><b lang="en">m m milk</b>소리가 단어가 돼요</p>
-          </section>
-          <section class="ts-page ts-chant" aria-label="3 문장 · Chant 3 · pour the milk" data-en="Chant 3" data-ko="문장" inert>
-            <span class="ts-blur" aria-hidden="true" style="background-image: url('assets/video/pond-chant-3.jpg?v=pond1')"></span>
-            <video class="ts-vid" preload="none" playsinline poster="assets/video/pond-chant-3.jpg?v=pond1" data-src="assets/video/pond-chant-3.mp4?v=pond1" data-id="tablet-pond-chant-3" data-title="Chant 3 · pour the milk"></video>
-            <button class="ts-play" type="button" aria-label="Chant 3 · pour the milk 재생"><svg class="ic fill"><use href="#i-play"/></svg></button>
-            <p class="ts-cap"><b lang="en">Pour the milk.</b>문장으로 불러요</p>
-          </section>
-        </div>
-
-        <footer class="ts-nav">
-          <button class="ts-btn ts-prev" type="button" id="tsPrev" disabled><svg class="ic"><use href="#i-arrow"/></svg>이전</button>
-          <button class="ts-btn ts-next" type="button" id="tsNext">다음<svg class="ic"><use href="#i-arrow"/></svg></button>
-        </footer>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ TRY ============ -->
 <section class="sec try" id="try" aria-labelledby="try-title">
   <div class="wrap">
@@ -334,7 +272,6 @@
           <span class="card-body">
             <h4>Picture Reveal <small>픽처 리빌</small></h4>
             <span class="card-p">그림자와 깜짝 상자 속 그림을 보고, 무슨 단어인지 크게 말해요.</span>
-            <span class="meta"><span><svg class="ic"><use href="#i-user"/></svg>1인</span><span><svg class="ic"><use href="#i-mic"/></svg>말하기</span></span>
             <span class="go">링크 준비 중</span>
           </span>
         </a>
@@ -343,7 +280,6 @@
           <span class="card-body">
             <h4>Picture Match <small>픽처 매치</small></h4>
             <span class="card-p">소리를 잘 듣고, 맞는 그림을 찾아 눌러요.</span>
-            <span class="meta"><span><svg class="ic"><use href="#i-user"/></svg>1인</span><span><svg class="ic"><use href="#i-ear"/></svg>듣기</span></span>
             <span class="go">링크 준비 중</span>
           </span>
         </a>
@@ -352,7 +288,6 @@
           <span class="card-body">
             <h4>Phonics Puzzle <small>파닉스 퍼즐</small></h4>
             <span class="card-p">그림 퍼즐을 맞추고, 완성되면 단어를 듣고 따라 말해요.</span>
-            <span class="meta"><span><svg class="ic"><use href="#i-user"/></svg>1인</span><span><svg class="ic"><use href="#i-clock"/></svg>그림 1장 1–2분</span><span><svg class="ic"><use href="#i-mic"/></svg>말하기</span></span>
             <span class="go">게임하기 <span class="ic-dot"><svg class="ic"><use href="#i-ext"/></svg></span></span>
           </span>
         </a>
@@ -361,7 +296,6 @@
           <span class="card-body">
             <h4>Croco Phonics <small>크로코 파닉스</small></h4>
             <span class="card-p">악어 이빨을 번갈아 누르고, 튀어나온 그림 단어를 따라 말해요.</span>
-            <span class="meta"><span><svg class="ic"><use href="#i-users"/></svg>2인 번갈아</span><span><svg class="ic"><use href="#i-clock"/></svg>약 1–2분</span><span><svg class="ic"><use href="#i-mic"/></svg>말하기</span></span>
             <span class="go">게임하기 <span class="ic-dot"><svg class="ic"><use href="#i-ext"/></svg></span></span>
           </span>
         </a>
@@ -426,7 +360,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/site.js?v=36e036d3" defer></script>
-<script src="assets/js/concept-c.js?v=e42cb4e1" defer></script>
+<script src="assets/js/concept-c.js?v=615be3ff" defer></script>
 <script src="assets/js/survey.js?v=3898a48f" defer></script>
 <script src="assets/js/feedback.js?v=03508386" defer></script>
 </body>
