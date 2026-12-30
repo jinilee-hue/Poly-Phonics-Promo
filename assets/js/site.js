@@ -65,9 +65,8 @@
   };
   $$('.level').forEach(btn => btn.addEventListener('click', () => {
     $$('.level').forEach(b => { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
-    const note = $('#levelNote'), units = $('.units');   // concept C has neither (age tabs + cards)
-    if (note) note.innerHTML = notes[btn.dataset.level];
-    if (units) units.classList.toggle('dim', btn.dataset.level !== 'k');
+    $('#levelNote').innerHTML = notes[btn.dataset.level];
+    $('.units').classList.toggle('dim', btn.dataset.level !== 'k');
   }));
 
   /* ---------- Lesson 1 sound sort (SB p14 Say It: mop man doll heart moon mitt) ---------- */
@@ -129,16 +128,14 @@
   function load(btn, autoplay) {
     $$('.pl').forEach(b => b.classList.toggle('is-on', b === btn));
     const src = btn.dataset.src;
-    video.poster = btn.dataset.poster || `assets/video/${src}.jpg?v=${VIDEO_V}`;
-    if (src) video.src = `assets/video/${src}.mp4?v=${VIDEO_V}`;
-    else video.removeAttribute('src');   // concept C: a week-1 slot still waiting for its video
-    screen.classList.toggle('is-soon', !src);
+    video.poster = `assets/video/${src}.jpg?v=${VIDEO_V}`;
+    video.src = `assets/video/${src}.mp4?v=${VIDEO_V}`;
     titleEl.textContent = btn.dataset.title;
     screen.classList.remove('is-playing');
-    if (autoplay && src) { if (current) current.pause(); video.play().catch(() => {}); }
+    if (autoplay) { if (current) current.pause(); video.play().catch(() => {}); }
   }
   $$('.pl').forEach(b => b.addEventListener('click', () => load(b, true)));
-  playBtn.addEventListener('click', () => { if (screen.classList.contains('is-soon')) return; if (current) current.pause(); video.play().catch(() => {}); });
+  playBtn.addEventListener('click', () => { if (current) current.pause(); video.play().catch(() => {}); });
   video.addEventListener('play', () => { video.controls = true; screen.classList.add('is-playing'); });
   video.addEventListener('ended', () => {
     const list = $$('.pl'), i = list.findIndex(b => b.classList.contains('is-on'));
@@ -161,8 +158,7 @@
   /* ---------- share ---------- */
   const toast = $('#toast');
   function showToast(t) { toast.textContent = t; toast.classList.add('is-on'); clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove('is-on'), 2200); }
-  const shareBtn = $('#shareBtn');   // concept C has no share button
-  if (shareBtn) shareBtn.addEventListener('click', async () => {
+  $('#shareBtn').addEventListener('click', async () => {
     const data = { title: 'POLY Phonics · 5세 파닉스', text: '노래·정규 수업·G-Learning 게임을 아이와 먼저 체험해 보세요.', url: location.href };
     try {
       if (navigator.share) { await navigator.share(data); return; }
