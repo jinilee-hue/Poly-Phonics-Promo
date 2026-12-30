@@ -1261,3 +1261,8 @@ button.g:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--c-n
 .sv-card { scrollbar-width: none; }
 .sv-card::-webkit-scrollbar { display: none; }
 .sv-sbar { position: absolute; right: 8px; top: 0; width: 6px; border-radius: 999px; background: var(--c-navy-a35); opacity: 0; pointer-events: none; z-index: 5; transition: opacity .25s var(--ease); }
+
+/* AI 생성 콘텐츠 표기 — one quiet line under the closing section (guide: 12px · 500, muted; user 2026-12-30) */
+.ai-foot { border-top: var(--bd); background: var(--c-cream); padding: 16px var(--gutter) calc(16px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.ai-foot p { margin: 0; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--c-muted); letter-spacing: 0; }
+@media (max-width: 767px) { .ai-foot { text-align: left; padding-right: 72px; } }   /* phones: clear of the 맨 위로 button */
